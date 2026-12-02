@@ -1,0 +1,452 @@
+
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<main class="docs-layout">
+
+    <!-- Sidebar -->
+    <aside class="docs-sidebar">
+        <h3>Documentation</h3>
+        <a href="#introduction">Introduction</a>
+        <a href="#posts">Posts</a>
+        <a href="#products">Products</a>
+        <a href="#users">Users</a>
+        <a href="#recipes">Recipes</a>
+    </aside>
+
+    <!-- Main Documentation -->
+    <section class="docs-content">
+
+        <!-- Introduction -->
+        <div id="introduction">
+            <span class="hero-tag">API DOCUMENTATION</span>
+            <h1>DataVerse API Docs</h1>
+            <p>
+                Welcome to DataVerse API. Explore our endpoints
+                and integrate sample data into your applications.
+            </p>
+
+            <h3>Base URL</h3>
+            <pre><code>http://localhost:3000/api</code></pre>
+
+            <h3>Pagination</h3>
+            <p>
+                Use limit to control the number of records and
+                skip to skip records from the beginning.
+            </p>
+
+            <pre><code>/api/posts?limit=2&skip=0</code></pre>
+
+            <p>
+                All responses shown below are illustrative sample
+                JSON data for documentation purposes.
+            </p>
+        </div>
+
+        <!-- POSTS -->
+        <div class="endpoint-section" id="posts">
+
+            <h2>Posts</h2>
+            <p>Get all posts or retrieve a single post by ID.</p>
+
+            <h3>Get All Posts</h3>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <code>/api/posts</code>
+            </div>
+
+            <h3>Fetch Example</h3>
+            <pre><code>fetch('/api/posts?limit=2&skip=0')
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+
+            <h3>Sample JSON Response</h3>
+            <pre><code>{
+  "posts": [
+    {
+      "id": 1,
+      "title": "The Future of Technology",
+      "body": "Technology is changing the way we live, learn and work.",
+      "tags": ["technology", "future", "education"],
+      "reactions": {
+        "likes": 192,
+        "dislikes": 25
+      },
+      "views": 305,
+      "userId": 121
+    },
+    {
+      "id": 2,
+      "title": "Benefits of Reading Books",
+      "body": "Reading books improves knowledge and creativity.",
+      "tags": ["books", "education", "learning"],
+      "reactions": {
+        "likes": 150,
+        "dislikes": 10
+      },
+      "views": 450,
+      "userId": 45
+    }
+  ],
+  "total": 251,
+  "skip": 0,
+  "limit": 2
+}</code></pre>
+
+            <h3>Get Single Post</h3>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <code>/api/posts/1</code>
+            </div>
+
+            <h3>Fetch Example</h3>
+            <pre><code>fetch('/api/posts/1')
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+
+            <h3>Sample JSON Response</h3>
+            <pre><code>{
+  "id": 1,
+  "title": "The Future of Technology",
+  "body": "Technology is changing the way we live, learn and work.",
+  "tags": ["technology", "future", "education"],
+  "reactions": {
+    "likes": 192,
+    "dislikes": 25
+  },
+  "views": 305,
+  "userId": 121
+}</code></pre>
+
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="endpoint-section" id="products">
+
+            <h2>Products</h2>
+            <p>Retrieve product lists and individual product details.</p>
+
+            <h3>Get All Products</h3>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <code>/api/products</code>
+            </div>
+
+            <h3>Fetch Example</h3>
+            <pre><code>fetch('/api/products?limit=2&skip=0')
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+
+            <h3>Sample JSON Response</h3>
+            <pre><code>{
+  "products": [
+    {
+      "id": 1,
+      "title": "Essence Mascara Lash Princess",
+      "description": "Volumizing and lengthening mascara.",
+      "category": "beauty",
+      "price": 9.99,
+      "discountPercentage": 7.17,
+      "rating": 4.94,
+      "stock": 5,
+      "tags": ["beauty", "mascara"],
+      "brand": "Essence",
+      "sku": "BEA-ESS-001",
+      "weight": 2,
+      "dimensions": {
+        "width": 23.17,
+        "height": 14.43,
+        "depth": 28.01
+      },
+      "availabilityStatus": "Low Stock",
+      "thumbnail": "https://example.com/product.jpg"
+    },
+    {
+      "id": 2,
+      "title": "Eyeshadow Palette",
+      "description": "A beautiful eyeshadow palette.",
+      "category": "beauty",
+      "price": 19.99,
+      "discountPercentage": 5.5,
+      "rating": 4.5,
+      "stock": 10,
+      "tags": ["beauty", "makeup"],
+      "brand": "Glamour",
+      "sku": "BEA-GLM-002",
+      "weight": 3,
+      "dimensions": {
+        "width": 20,
+        "height": 10,
+        "depth": 5
+      },
+      "availabilityStatus": "In Stock",
+      "thumbnail": "https://example.com/palette.jpg"
+    }
+  ],
+  "total": 194,
+  "skip": 0,
+  "limit": 2
+}</code></pre>
+
+            <h3>Get Single Product</h3>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <code>/api/products/1</code>
+            </div>
+
+            <h3>Fetch Example</h3>
+            <pre><code>fetch('/api/products/1')
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+
+            <h3>Sample JSON Response</h3>
+            <pre><code>{
+  "id": 1,
+  "title": "Essence Mascara Lash Princess",
+  "description": "Volumizing and lengthening mascara.",
+  "category": "beauty",
+  "price": 9.99,
+  "discountPercentage": 7.17,
+  "rating": 4.94,
+  "stock": 5,
+  "brand": "Essence",
+  "sku": "BEA-ESS-001",
+  "availabilityStatus": "Low Stock"
+}</code></pre>
+
+        </div>
+
+        <!-- USERS -->
+        <div class="endpoint-section" id="users">
+
+            <h2>Users</h2>
+            <p>Retrieve users and individual user information.</p>
+
+            <h3>Get All Users</h3>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <code>/api/users</code>
+            </div>
+
+            <h3>Fetch Example</h3>
+            <pre><code>fetch('/api/users?limit=2&skip=0')
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+
+            <h3>Sample JSON Response</h3>
+            <pre><code>{
+  "users": [
+    {
+      "id": 1,
+      "firstName": "Emily",
+      "lastName": "Johnson",
+      "maidenName": "Smith",
+      "age": 28,
+      "gender": "female",
+      "email": "emily@example.com",
+      "phone": "+1 555-123-4567",
+      "username": "emilyj",
+      "birthDate": "1996-05-30",
+      "address": {
+        "address": "123 Main Street",
+        "city": "Phoenix",
+        "state": "Arizona",
+        "postalCode": "85001",
+        "country": "United States"
+      },
+      "company": {
+        "name": "Tech Solutions",
+        "department": "Engineering",
+        "title": "Software Engineer"
+      }
+    },
+    {
+      "id": 2,
+      "firstName": "Michael",
+      "lastName": "Williams",
+      "maidenName": "Brown",
+      "age": 35,
+      "gender": "male",
+      "email": "michael@example.com",
+      "phone": "+1 555-987-6543",
+      "username": "michaelw",
+      "birthDate": "1990-02-15",
+      "address": {
+        "address": "456 Park Avenue",
+        "city": "New York",
+        "state": "New York",
+        "postalCode": "10001",
+        "country": "United States"
+      },
+      "company": {
+        "name": "Digital World",
+        "department": "Marketing",
+        "title": "Manager"
+      }
+    }
+  ],
+  "total": 208,
+  "skip": 0,
+  "limit": 2
+}</code></pre>
+
+            <h3>Get Single User</h3>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <code>/api/users/1</code>
+            </div>
+
+            <h3>Fetch Example</h3>
+            <pre><code>fetch('/api/users/1')
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+
+            <h3>Sample JSON Response</h3>
+            <pre><code>{
+  "id": 1,
+  "firstName": "Emily",
+  "lastName": "Johnson",
+  "age": 28,
+  "gender": "female",
+  "email": "emily@example.com",
+  "username": "emilyj",
+  "address": {
+    "city": "Phoenix",
+    "state": "Arizona",
+    "country": "United States"
+  },
+  "company": {
+    "name": "Tech Solutions",
+    "department": "Engineering",
+    "title": "Software Engineer"
+  }
+}</code></pre>
+
+        </div>
+
+        <!-- RECIPES -->
+        <div class="endpoint-section" id="recipes">
+
+            <h2>Recipes</h2>
+            <p>Explore recipes and individual recipe details.</p>
+
+            <h3>Get All Recipes</h3>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <code>/api/recipes</code>
+            </div>
+
+            <h3>Fetch Example</h3>
+            <pre><code>fetch('/api/recipes?limit=2&skip=0')
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+
+            <h3>Sample JSON Response</h3>
+            <pre><code>{
+  "recipes": [
+    {
+      "id": 1,
+      "name": "Classic Margherita Pizza",
+      "ingredients": [
+        "Pizza dough",
+        "Tomato sauce",
+        "Mozzarella cheese",
+        "Fresh basil"
+      ],
+      "instructions": [
+        "Prepare the pizza dough.",
+        "Spread tomato sauce over the dough.",
+        "Add mozzarella cheese.",
+        "Bake until golden.",
+        "Garnish with fresh basil."
+      ],
+      "prepTimeMinutes": 20,
+      "cookTimeMinutes": 15,
+      "servings": 4,
+      "difficulty": "Easy",
+      "cuisine": "Italian",
+      "caloriesPerServing": 280,
+      "tags": ["pizza", "italian", "dinner"],
+      "userId": 45,
+      "rating": 4.8,
+      "reviewCount": 120,
+      "mealType": ["Dinner"]
+    },
+    {
+      "id": 2,
+      "name": "Vegetable Pasta",
+      "ingredients": [
+        "Pasta",
+        "Tomatoes",
+        "Olive oil",
+        "Bell peppers"
+      ],
+      "instructions": [
+        "Boil the pasta.",
+        "Chop the vegetables.",
+        "Cook vegetables in olive oil.",
+        "Mix pasta with vegetables.",
+        "Serve warm."
+      ],
+      "prepTimeMinutes": 15,
+      "cookTimeMinutes": 20,
+      "servings": 2,
+      "difficulty": "Medium",
+      "cuisine": "Italian",
+      "caloriesPerServing": 350,
+      "tags": ["pasta", "vegetarian"],
+      "userId": 12,
+      "rating": 4.6,
+      "reviewCount": 85,
+      "mealType": ["Lunch", "Dinner"]
+    }
+  ],
+  "total": 50,
+  "skip": 0,
+  "limit": 2
+}</code></pre>
+
+            <h3>Get Single Recipe</h3>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <code>/api/recipes/1</code>
+            </div>
+
+            <h3>Fetch Example</h3>
+            <pre><code>fetch('/api/recipes/1')
+  .then(res => res.json())
+  .then(data => console.log(data));</code></pre>
+
+            <h3>Sample JSON Response</h3>
+            <pre><code>{
+  "id": 1,
+  "name": "Classic Margherita Pizza",
+  "ingredients": [
+    "Pizza dough",
+    "Tomato sauce",
+    "Mozzarella cheese",
+    "Fresh basil"
+  ],
+  "instructions": [
+    "Prepare the pizza dough.",
+    "Spread tomato sauce over the dough.",
+    "Add mozzarella cheese.",
+    "Bake until golden."
+  ],
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 15,
+  "servings": 4,
+  "difficulty": "Easy",
+  "cuisine": "Italian",
+  "caloriesPerServing": 280,
+  "rating": 4.8,
+  "reviewCount": 120,
+  "mealType": ["Dinner"]
+}</code></pre>
+
+        </div>
+
+    </section>
+</main>
+
+<%- include("partials/footer") %>
