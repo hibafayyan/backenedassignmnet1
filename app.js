@@ -1,6 +1,7 @@
 
 import express from "express";
 import "dotenv/config";
+import path from "path";
 
 import pageRoutes from "./routes/pageRoutes.js";
 import apiRoutes from "./routes/apiRoutes.js";
@@ -12,11 +13,12 @@ const app = express();
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Static files (CSS, images, etc.)
-app.use(express.static("public"));
+// Static files
+app.use(express.static(path.join(process.cwd(), "public")));
 
 // EJS setup
 app.set("view engine", "ejs");
+app.set("views", path.join(process.cwd(), "views"));
 
 // MongoDB connection middleware
 app.use(async (req, res, next) => {
@@ -34,7 +36,7 @@ app.use("/", pageRoutes);
 // API routes
 app.use("/api", apiRoutes);
 
-// Server startup
+// Local server startup
 if (process.env.NODE_ENV !== "production") {
     connectDb()
         .then(() => {
